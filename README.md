@@ -16,6 +16,12 @@
 
 入口：`python -m probecourt budget --db state.sqlite --fixture fixtures/budget_normal.json`。
 
+### 归属变更许可庭
+
+多机房归属调整离线许可：按当前成员地域与最多四张归属变更工单枚举分批波次，同波工单发起与回执可任意交错，须停流工单在途不计入任一地域；任一可达状态下任一地域失效后的幸存数不得低于服务底线。签出的方案在（波数更少、全程最坏幸存数更高）两维上非支配，无可行方案时拒签并给出可核对的不可行见证。授权事实持久化于 domain_change_permits，随事件重放可复现同一组波次与最坏情形。
+
+入口：`python -m probecourt budget --db topology.sqlite --fixture fixtures/domain_change_permit.json`（工单操作 `--op domain-change-permit`）。
+
 ### 会话撤流庭
 
 未排空会话时优先撤流并保留实例，而受控重启后凭新代际证据恢复流量。持久化：drain_cases,session_receipts,traffic_decisions 分别保存身份、代际、状态与相互引用的决定凭据。

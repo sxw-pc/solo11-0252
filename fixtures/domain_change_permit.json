@@ -1,0 +1,795 @@
+[
+  {
+    "command": "budget",
+    "input": {
+      "op": "policy",
+      "event_id": "dc-01",
+      "service": "svc-q",
+      "min_available": 1,
+      "capacity": 4,
+      "cooldown": 5
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "member",
+      "event_id": "dc-020",
+      "service": "svc-q",
+      "pod": "pod-a1",
+      "uid": "uid-a1",
+      "state": "active"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "member",
+      "event_id": "dc-021",
+      "service": "svc-q",
+      "pod": "pod-a2",
+      "uid": "uid-a2",
+      "state": "active"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "member",
+      "event_id": "dc-022",
+      "service": "svc-q",
+      "pod": "pod-b1",
+      "uid": "uid-b1",
+      "state": "active"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "member",
+      "event_id": "dc-023",
+      "service": "svc-q",
+      "pod": "pod-b2",
+      "uid": "uid-b2",
+      "state": "active"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "member",
+      "event_id": "dc-024",
+      "service": "svc-q",
+      "pod": "pod-c1",
+      "uid": "uid-c1",
+      "state": "active"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "member",
+      "event_id": "dc-025",
+      "service": "svc-q",
+      "pod": "pod-c2",
+      "uid": "uid-c2",
+      "state": "active"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "domain-change-permit",
+      "event_id": "dc-10",
+      "service": "svc-q",
+      "max_waves": 2,
+      "members": [
+        {
+          "pod": "pod-a1",
+          "uid": "uid-a1",
+          "domain": "A"
+        },
+        {
+          "pod": "pod-a2",
+          "uid": "uid-a2",
+          "domain": "A"
+        },
+        {
+          "pod": "pod-b1",
+          "uid": "uid-b1",
+          "domain": "B"
+        },
+        {
+          "pod": "pod-b2",
+          "uid": "uid-b2",
+          "domain": "B"
+        },
+        {
+          "pod": "pod-c1",
+          "uid": "uid-c1",
+          "domain": "C"
+        },
+        {
+          "pod": "pod-c2",
+          "uid": "uid-c2",
+          "domain": "C"
+        }
+      ],
+      "orders": [
+        {
+          "id": "w-ab",
+          "pod": "pod-a1",
+          "uid": "uid-a1",
+          "from": "A",
+          "to": "B",
+          "drain": true
+        },
+        {
+          "id": "w-cb",
+          "pod": "pod-c1",
+          "uid": "uid-c1",
+          "from": "C",
+          "to": "B",
+          "drain": true
+        },
+        {
+          "id": "w-ba",
+          "pod": "pod-b1",
+          "uid": "uid-b1",
+          "from": "B",
+          "to": "A",
+          "drain": true
+        },
+        {
+          "id": "w-bc",
+          "pod": "pod-b2",
+          "uid": "uid-b2",
+          "from": "B",
+          "to": "C",
+          "drain": true
+        }
+      ],
+      "at": 100
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "policy",
+      "event_id": "dc-11",
+      "service": "svc-q",
+      "min_available": 2,
+      "capacity": 4,
+      "cooldown": 5
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "domain-change-permit",
+      "event_id": "dc-12",
+      "service": "svc-q",
+      "max_waves": 1,
+      "members": [
+        {
+          "pod": "pod-a1",
+          "uid": "uid-a1",
+          "domain": "A"
+        },
+        {
+          "pod": "pod-a2",
+          "uid": "uid-a2",
+          "domain": "A"
+        },
+        {
+          "pod": "pod-b1",
+          "uid": "uid-b1",
+          "domain": "B"
+        },
+        {
+          "pod": "pod-b2",
+          "uid": "uid-b2",
+          "domain": "B"
+        },
+        {
+          "pod": "pod-c1",
+          "uid": "uid-c1",
+          "domain": "C"
+        },
+        {
+          "pod": "pod-c2",
+          "uid": "uid-c2",
+          "domain": "C"
+        }
+      ],
+      "orders": [
+        {
+          "id": "w-ab",
+          "pod": "pod-a1",
+          "uid": "uid-a1",
+          "from": "A",
+          "to": "B",
+          "drain": true
+        },
+        {
+          "id": "w-cb",
+          "pod": "pod-c1",
+          "uid": "uid-c1",
+          "from": "C",
+          "to": "B",
+          "drain": true
+        },
+        {
+          "id": "w-ba",
+          "pod": "pod-b1",
+          "uid": "uid-b1",
+          "from": "B",
+          "to": "A",
+          "drain": true
+        },
+        {
+          "id": "w-bc",
+          "pod": "pod-b2",
+          "uid": "uid-b2",
+          "from": "B",
+          "to": "C",
+          "drain": true
+        }
+      ],
+      "at": 101
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "domain-change-permit",
+      "event_id": "dc-13",
+      "service": "svc-q",
+      "max_waves": 2,
+      "members": [
+        {
+          "pod": "pod-a1",
+          "uid": "uid-a1",
+          "domain": "A"
+        },
+        {
+          "pod": "pod-a2",
+          "uid": "uid-a2",
+          "domain": "A"
+        },
+        {
+          "pod": "pod-b1",
+          "uid": "uid-b1",
+          "domain": "B"
+        },
+        {
+          "pod": "pod-b2",
+          "uid": "uid-b2",
+          "domain": "B"
+        },
+        {
+          "pod": "pod-c1",
+          "uid": "uid-c1",
+          "domain": "C"
+        },
+        {
+          "pod": "pod-c2",
+          "uid": "uid-c2",
+          "domain": "C"
+        }
+      ],
+      "orders": [
+        {
+          "id": "w-ab",
+          "pod": "pod-a1",
+          "uid": "uid-a1",
+          "from": "A",
+          "to": "B",
+          "drain": true
+        },
+        {
+          "id": "w-cb",
+          "pod": "pod-c1",
+          "uid": "uid-c1",
+          "from": "C",
+          "to": "B",
+          "drain": true
+        },
+        {
+          "id": "w-ba",
+          "pod": "pod-b1",
+          "uid": "uid-b1",
+          "from": "B",
+          "to": "A",
+          "drain": true
+        },
+        {
+          "id": "w-bc",
+          "pod": "pod-b2",
+          "uid": "uid-b2",
+          "from": "B",
+          "to": "C",
+          "drain": true
+        }
+      ],
+      "at": 102
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "op": "source-register",
+      "event_id": "dc-20",
+      "id": "src-a2",
+      "pod": "pod-a2",
+      "uid": "uid-a2",
+      "epoch": 1
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "op": "sample-record",
+      "event_id": "dc-21",
+      "id": "s-a2-1",
+      "source": "src-a2",
+      "epoch": 1,
+      "seq": 1,
+      "healthy": false,
+      "at": 110
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "op": "sample-record",
+      "event_id": "dc-22",
+      "id": "s-a2-2",
+      "source": "src-a2",
+      "epoch": 1,
+      "seq": 2,
+      "healthy": false,
+      "at": 111
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "op": "window-evaluate",
+      "event_id": "dc-23",
+      "source": "src-a2"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "credit-reserve",
+      "event_id": "dc-24",
+      "id": "rq-a2",
+      "service": "svc-q",
+      "pod": "pod-a2",
+      "uid": "uid-a2",
+      "available": 6,
+      "at": 112
+    }
+  },
+  {
+    "command": "traffic",
+    "input": {
+      "op": "session-drain",
+      "event_id": "dc-25",
+      "id": "d-a2",
+      "restart": "rq-a2",
+      "uid": "uid-a2",
+      "sessions": [
+        "sess-a2"
+      ]
+    }
+  },
+  {
+    "command": "traffic",
+    "input": {
+      "op": "session-ack",
+      "event_id": "dc-26",
+      "case": "d-a2",
+      "uid": "uid-a2",
+      "session": "sess-a2"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "restart-settle",
+      "event_id": "dc-27",
+      "id": "rq-a2",
+      "old_uid": "uid-a2",
+      "new_uid": "uid-a2v2",
+      "receipt": "rt-a2v2"
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "op": "source-register",
+      "event_id": "dc-28",
+      "id": "src-a2",
+      "pod": "pod-a2",
+      "uid": "uid-a2v2",
+      "epoch": 2
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "op": "sample-record",
+      "event_id": "dc-29",
+      "id": "s-a2-3",
+      "source": "src-a2",
+      "epoch": 2,
+      "seq": 1,
+      "healthy": true,
+      "at": 113
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "op": "sample-record",
+      "event_id": "dc-30",
+      "id": "s-a2-4",
+      "source": "src-a2",
+      "epoch": 2,
+      "seq": 2,
+      "healthy": true,
+      "at": 114
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "op": "window-evaluate",
+      "event_id": "dc-31",
+      "source": "src-a2"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "policy",
+      "event_id": "dc-32",
+      "service": "svc-q",
+      "min_available": 1,
+      "capacity": 4,
+      "cooldown": 5
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "domain-change-permit",
+      "event_id": "dc-33",
+      "service": "svc-q",
+      "max_waves": 1,
+      "members": [
+        {
+          "pod": "pod-a1",
+          "uid": "uid-a1",
+          "domain": "A"
+        },
+        {
+          "pod": "pod-a2",
+          "uid": "uid-a2v2",
+          "domain": "A"
+        },
+        {
+          "pod": "pod-b1",
+          "uid": "uid-b1",
+          "domain": "B"
+        },
+        {
+          "pod": "pod-b2",
+          "uid": "uid-b2",
+          "domain": "B"
+        },
+        {
+          "pod": "pod-c1",
+          "uid": "uid-c1",
+          "domain": "C"
+        },
+        {
+          "pod": "pod-c2",
+          "uid": "uid-c2",
+          "domain": "C"
+        }
+      ],
+      "orders": [
+        {
+          "id": "w-ab",
+          "pod": "pod-a1",
+          "uid": "uid-a1",
+          "from": "A",
+          "to": "B",
+          "drain": true
+        },
+        {
+          "id": "w-cb",
+          "pod": "pod-c1",
+          "uid": "uid-c1",
+          "from": "C",
+          "to": "B",
+          "drain": true
+        },
+        {
+          "id": "w-ba",
+          "pod": "pod-b1",
+          "uid": "uid-b1",
+          "from": "B",
+          "to": "A",
+          "drain": true
+        },
+        {
+          "id": "w-bc",
+          "pod": "pod-b2",
+          "uid": "uid-b2",
+          "from": "B",
+          "to": "C",
+          "drain": true
+        }
+      ],
+      "at": 116
+    }
+  },
+  {
+    "command": "traffic",
+    "input": {
+      "op": "traffic-restore",
+      "event_id": "dc-34",
+      "id": "tr-a2",
+      "case": "d-a2",
+      "new_uid": "uid-a2v2",
+      "at": 117
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "domain-change-permit",
+      "event_id": "dc-35",
+      "service": "svc-q",
+      "max_waves": 1,
+      "members": [
+        {
+          "pod": "pod-a1",
+          "uid": "uid-a1",
+          "domain": "A"
+        },
+        {
+          "pod": "pod-a2",
+          "uid": "uid-a2v2",
+          "domain": "A"
+        },
+        {
+          "pod": "pod-b1",
+          "uid": "uid-b1",
+          "domain": "B"
+        },
+        {
+          "pod": "pod-b2",
+          "uid": "uid-b2",
+          "domain": "B"
+        },
+        {
+          "pod": "pod-c1",
+          "uid": "uid-c1",
+          "domain": "C"
+        },
+        {
+          "pod": "pod-c2",
+          "uid": "uid-c2",
+          "domain": "C"
+        }
+      ],
+      "orders": [
+        {
+          "id": "w-ab",
+          "pod": "pod-a1",
+          "uid": "uid-a1",
+          "from": "A",
+          "to": "B",
+          "drain": true
+        },
+        {
+          "id": "w-cb",
+          "pod": "pod-c1",
+          "uid": "uid-c1",
+          "from": "C",
+          "to": "B",
+          "drain": true
+        },
+        {
+          "id": "w-ba",
+          "pod": "pod-b1",
+          "uid": "uid-b1",
+          "from": "B",
+          "to": "A",
+          "drain": true
+        },
+        {
+          "id": "w-bc",
+          "pod": "pod-b2",
+          "uid": "uid-b2",
+          "from": "B",
+          "to": "C",
+          "drain": true
+        }
+      ],
+      "at": 118
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "policy",
+      "event_id": "dc-40",
+      "service": "svc-r",
+      "min_available": 1,
+      "capacity": 2,
+      "cooldown": 5
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "member",
+      "event_id": "dc-410",
+      "service": "svc-r",
+      "pod": "pod-ra1",
+      "uid": "uid-ra1",
+      "state": "active"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "member",
+      "event_id": "dc-411",
+      "service": "svc-r",
+      "pod": "pod-ra2",
+      "uid": "uid-ra2",
+      "state": "active"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "member",
+      "event_id": "dc-412",
+      "service": "svc-r",
+      "pod": "pod-rb1",
+      "uid": "uid-rb1",
+      "state": "active"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "member",
+      "event_id": "dc-413",
+      "service": "svc-r",
+      "pod": "pod-rc1",
+      "uid": "uid-rc1",
+      "state": "active"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "domain-change-permit",
+      "event_id": "dc-46",
+      "service": "svc-r",
+      "max_waves": 2,
+      "members": [
+        {
+          "pod": "pod-ra1",
+          "uid": "uid-ra1",
+          "domain": "A"
+        },
+        {
+          "pod": "pod-ra2",
+          "uid": "uid-ra2",
+          "domain": "A"
+        },
+        {
+          "pod": "pod-rb1",
+          "uid": "uid-rb1",
+          "domain": "B"
+        },
+        {
+          "pod": "pod-rc1",
+          "uid": "uid-rc1",
+          "domain": "C"
+        }
+      ],
+      "orders": [
+        {
+          "id": "w-r1",
+          "pod": "pod-ra1",
+          "uid": "uid-ra1",
+          "from": "A",
+          "to": "B",
+          "drain": false
+        },
+        {
+          "id": "w-r2",
+          "pod": "pod-ra2",
+          "uid": "uid-ra2",
+          "from": "A",
+          "to": "B",
+          "drain": false
+        }
+      ],
+      "at": 120
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "policy",
+      "event_id": "dc-47",
+      "service": "svc-r",
+      "min_available": 2,
+      "capacity": 2,
+      "cooldown": 5
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "domain-change-permit",
+      "event_id": "dc-48",
+      "service": "svc-r",
+      "max_waves": 2,
+      "members": [
+        {
+          "pod": "pod-ra1",
+          "uid": "uid-ra1",
+          "domain": "A"
+        },
+        {
+          "pod": "pod-ra2",
+          "uid": "uid-ra2",
+          "domain": "A"
+        },
+        {
+          "pod": "pod-rb1",
+          "uid": "uid-rb1",
+          "domain": "B"
+        },
+        {
+          "pod": "pod-rc1",
+          "uid": "uid-rc1",
+          "domain": "C"
+        }
+      ],
+      "orders": [
+        {
+          "id": "w-r1",
+          "pod": "pod-ra1",
+          "uid": "uid-ra1",
+          "from": "A",
+          "to": "B",
+          "drain": false
+        },
+        {
+          "id": "w-r2",
+          "pod": "pod-ra2",
+          "uid": "uid-ra2",
+          "from": "A",
+          "to": "B",
+          "drain": false
+        }
+      ],
+      "at": 121
+    }
+  }
+]
